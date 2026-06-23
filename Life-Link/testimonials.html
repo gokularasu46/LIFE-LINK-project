@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials — LifeLink</title>
+  <meta name="description" content="Real stories from donors and recipients in the LifeLink community blood donor network.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Life<span>Link</span></a>
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="find-donor.html">Find Donor</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="testimonials.html" class="active">Testimonials</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Community Stories</h1>
+      <p>Real experiences from donors and families we've helped</p>
+    </div>
+  </div>
+
+  <!-- Live testimonials from backend -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title text-center">What Our Community Says</h2>
+      <p class="section-subtitle">Loaded live from the Python backend database</p>
+
+      <div id="testimonial-loader" style="text-align:center;padding:3rem;color:var(--text-muted);">
+        <div class="spinner" style="margin:0 auto 1rem;"></div>
+        Loading stories from database…
+      </div>
+
+      <div class="grid-3" id="testimonials-grid" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- Submit your story -->
+  <section class="section section-gray">
+    <div class="container">
+      <div class="share-story-wrap">
+        <div class="share-story-text">
+          <h2>Share Your Story</h2>
+          <p>Inspire others to become donors. Your story could be the reason someone signs up and saves a life.</p>
+          <ul class="story-bullets">
+            <li>🩸 Tell us about your donation experience</li>
+            <li>💬 Share how LifeLink helped you find a donor</li>
+            <li>❤️ Inspire others in your city to join</li>
+          </ul>
+        </div>
+        <form class="card share-story-form" id="testimonial-form">
+          <h3 class="mb-1">Your Story</h3>
+          <div class="form-group">
+            <label for="t-name">Your Name *</label>
+            <input type="text" id="t-name" name="name" required placeholder="e.g. Rahul Kumar">
+          </div>
+          <div class="form-group">
+            <label for="t-city">City *</label>
+            <select id="t-city" name="city" required>
+              <option value="">Select your city</option>
+              <option>Mumbai</option><option>Delhi</option><option>Bangalore</option>
+              <option>Chennai</option><option>Hyderabad</option><option>Kolkata</option>
+              <option>Pune</option><option>Ahmedabad</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="t-blood">Blood Group</label>
+            <select id="t-blood" name="blood_group">
+              <option value="">Select blood group</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="t-rating">Rating *</label>
+            <div class="star-rating-input" id="star-input" role="group" aria-label="Rating">
+              <span class="star-btn" data-val="1">★</span>
+              <span class="star-btn" data-val="2">★</span>
+              <span class="star-btn" data-val="3">★</span>
+              <span class="star-btn" data-val="4">★</span>
+              <span class="star-btn" data-val="5">★</span>
+            </div>
+            <input type="hidden" id="t-rating" name="rating" value="5">
+          </div>
+          <div class="form-group">
+            <label for="t-message">Your Story *</label>
+            <textarea id="t-message" name="message" required placeholder="Tell us your experience with LifeLink…" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="t-submit-btn">Submit Story</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>LifeLink</h4>
+        <p>Community Blood &amp; Emergency Donor Network. Connecting donors with those in need, one drop at a time.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <p><a href="find-donor.html">Find a Donor</a></p>
+        <p><a href="register.html">Register as Donor</a></p>
+        <p><a href="analytics.html">Analytics</a></p>
+        <p><a href="contact.html">Contact Us</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+91 1800-BLOOD-01</p>
+        <p>help@lifelink.org</p>
+        <p>42 Health Avenue, Mumbai</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LifeLink. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

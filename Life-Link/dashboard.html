@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LifeLink</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Life<span>Link</span></a>
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="find-donor.html">Find Donor</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Dashboard</h1>
+      <p>Network overview and donor statistics</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-4">
+        <div class="card dashboard-stat">
+          <h3>1,247</h3>
+          <p>Total Donors</p>
+        </div>
+        <div class="card dashboard-stat">
+          <h3>312</h3>
+          <p>Requests Fulfilled</p>
+        </div>
+        <div class="card dashboard-stat">
+          <h3>48</h3>
+          <p>Cities Covered</p>
+        </div>
+        <div class="card dashboard-stat">
+          <h3>892</h3>
+          <p>Active Donors</p>
+        </div>
+      </div>
+
+      <div class="card mt-2">
+        <h3 class="mb-1">Donors by Blood Group</h3>
+        <div class="chart">
+          <div class="chart-bar">
+            <div class="bar" style="height: 70%;"></div>
+            <span class="chart-label">A+</span>
+            <span class="chart-value">210</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 45%;"></div>
+            <span class="chart-label">A-</span>
+            <span class="chart-value">135</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 55%;"></div>
+            <span class="chart-label">B+</span>
+            <span class="chart-value">165</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 30%;"></div>
+            <span class="chart-label">B-</span>
+            <span class="chart-value">90</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 25%;"></div>
+            <span class="chart-label">AB+</span>
+            <span class="chart-value">75</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 15%;"></div>
+            <span class="chart-label">AB-</span>
+            <span class="chart-value">45</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 85%;"></div>
+            <span class="chart-label">O+</span>
+            <span class="chart-value">255</span>
+          </div>
+          <div class="chart-bar">
+            <div class="bar" style="height: 35%;"></div>
+            <span class="chart-label">O-</span>
+            <span class="chart-value">105</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-2">
+        <h3 class="mb-1">Recent Donor Registrations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Blood Group</th>
+                <th>City</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rahul Kumar</td>
+                <td><span class="badge badge-red">O+</span></td>
+                <td>Mumbai</td>
+                <td>Jun 10, 2026</td>
+              </tr>
+              <tr>
+                <td>Priya Sharma</td>
+                <td><span class="badge badge-red">A+</span></td>
+                <td>Delhi</td>
+                <td>Jun 9, 2026</td>
+              </tr>
+              <tr>
+                <td>Ananya Menon</td>
+                <td><span class="badge badge-red">B+</span></td>
+                <td>Bangalore</td>
+                <td>Jun 8, 2026</td>
+              </tr>
+              <tr>
+                <td>Vikram Joshi</td>
+                <td><span class="badge badge-red">AB-</span></td>
+                <td>Chennai</td>
+                <td>Jun 7, 2026</td>
+              </tr>
+              <tr>
+                <td>Sneha Reddy</td>
+                <td><span class="badge badge-red">O-</span></td>
+                <td>Hyderabad</td>
+                <td>Jun 6, 2026</td>
+              </tr>
+              <tr>
+                <td>Deepak Patel</td>
+                <td><span class="badge badge-red">A-</span></td>
+                <td>Ahmedabad</td>
+                <td>Jun 5, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="section-title mt-2" style="font-size: 1.5rem; margin-bottom: 1.5rem;">City-wise Donor Count</h3>
+      <div class="grid-4">
+        <div class="card text-center">
+          <h3>Mumbai</h3>
+          <p class="city-count">186</p>
+        </div>
+        <div class="card text-center">
+          <h3>Delhi</h3>
+          <p class="city-count">172</p>
+        </div>
+        <div class="card text-center">
+          <h3>Bangalore</h3>
+          <p class="city-count">158</p>
+        </div>
+        <div class="card text-center">
+          <h3>Chennai</h3>
+          <p class="city-count">124</p>
+        </div>
+        <div class="card text-center">
+          <h3>Hyderabad</h3>
+          <p class="city-count">118</p>
+        </div>
+        <div class="card text-center">
+          <h3>Kolkata</h3>
+          <p class="city-count">102</p>
+        </div>
+        <div class="card text-center">
+          <h3>Pune</h3>
+          <p class="city-count">96</p>
+        </div>
+        <div class="card text-center">
+          <h3>Ahmedabad</h3>
+          <p class="city-count">88</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>LifeLink</h4>
+        <p>Community Blood & Emergency Donor Network. Connecting donors with those in need, one drop at a time.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <p><a href="find-donor.html">Find a Donor</a></p>
+        <p><a href="register.html">Register as Donor</a></p>
+        <p><a href="services.html">Emergency Request</a></p>
+        <p><a href="contact.html">Contact Us</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+91 1800-BLOOD-01</p>
+        <p>help@lifelink.org</p>
+        <p>42 Health Avenue, Mumbai</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LifeLink. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

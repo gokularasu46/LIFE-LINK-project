@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Donor — LifeLink</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Life<span>Link</span></a>
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="find-donor.html" class="active">Find Donor</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Find a Donor</h1>
+      <p>Search our network of verified blood donors</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <select aria-label="Blood Group">
+          <option value="">Blood Group</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>O+</option>
+          <option>O-</option>
+        </select>
+        <select aria-label="City">
+          <option value="">City</option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Bangalore</option>
+          <option>Chennai</option>
+          <option>Hyderabad</option>
+          <option>Kolkata</option>
+          <option>Pune</option>
+          <option>Ahmedabad</option>
+        </select>
+        <select aria-label="Availability">
+          <option value="">Availability</option>
+          <option>Available</option>
+          <option>Unavailable</option>
+        </select>
+      </div>
+
+      <div class="grid-3">
+        <div class="card donor-card">
+          <div class="avatar">RK</div>
+          <h3>Rahul Kumar</h3>
+          <span class="badge badge-red">O+</span>
+          <p>Mumbai</p>
+          <p class="donor-meta">Last donated: Jan 15, 2026</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">PS</div>
+          <h3>Priya Sharma</h3>
+          <span class="badge badge-red">A+</span>
+          <p>Delhi</p>
+          <p class="donor-meta">Last donated: Dec 28, 2025</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">AM</div>
+          <h3>Ananya Menon</h3>
+          <span class="badge badge-red">B+</span>
+          <p>Bangalore</p>
+          <p class="donor-meta">Last donated: Feb 3, 2026</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">VJ</div>
+          <h3>Vikram Joshi</h3>
+          <span class="badge badge-red">AB-</span>
+          <p>Chennai</p>
+          <p class="donor-meta">Last donated: Nov 10, 2025</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">SR</div>
+          <h3>Sneha Reddy</h3>
+          <span class="badge badge-red">O-</span>
+          <p>Hyderabad</p>
+          <p class="donor-meta">Last donated: Jan 22, 2026</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">DP</div>
+          <h3>Deepak Patel</h3>
+          <span class="badge badge-red">A-</span>
+          <p>Ahmedabad</p>
+          <p class="donor-meta">Last donated: Oct 5, 2025</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">KM</div>
+          <h3>Kavita Mehta</h3>
+          <span class="badge badge-red">B-</span>
+          <p>Pune</p>
+          <p class="donor-meta">Last donated: Feb 10, 2026</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">AG</div>
+          <h3>Arun Ghosh</h3>
+          <span class="badge badge-red">AB+</span>
+          <p>Kolkata</p>
+          <p class="donor-meta">Last donated: Dec 1, 2025</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+        <div class="card donor-card">
+          <div class="avatar">NT</div>
+          <h3>Neha Thomas</h3>
+          <span class="badge badge-red">O+</span>
+          <p>Mumbai</p>
+          <p class="donor-meta">Last donated: Jan 30, 2026</p>
+          <a href="contact.html" class="btn btn-primary">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>LifeLink</h4>
+        <p>Community Blood & Emergency Donor Network. Connecting donors with those in need, one drop at a time.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <p><a href="find-donor.html">Find a Donor</a></p>
+        <p><a href="register.html">Register as Donor</a></p>
+        <p><a href="services.html">Emergency Request</a></p>
+        <p><a href="contact.html">Contact Us</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+91 1800-BLOOD-01</p>
+        <p>help@lifelink.org</p>
+        <p>42 Health Avenue, Mumbai</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LifeLink. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

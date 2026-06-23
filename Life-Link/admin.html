@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — LifeLink</title>
+  <meta name="description" content="LifeLink administration portal for database, donor verification, and alert management.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Admin-specific styles */
+    .admin-login-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+    .admin-login-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: min(400px, 90%);
+      text-align: center;
+    }
+    .admin-login-card h2 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .admin-login-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .admin-login-card input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--gray);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      font-family: var(--font);
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+    }
+    .admin-login-card input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+    }
+    
+    .admin-container {
+      margin-top: 2.5rem;
+    }
+
+    .action-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .admin-badge-count {
+      background: var(--primary);
+      color: white;
+      padding: 0.15rem 0.45rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-left: 0.35rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Guard -->
+  <div id="admin-login-gate" class="admin-login-overlay">
+    <div class="admin-login-card card">
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔑</div>
+      <h2>LifeLink Admin</h2>
+      <p>Please enter the administrative passcode to access the management portal.</p>
+      <form id="admin-login-form">
+        <input type="password" id="admin-passcode" placeholder="••••••••" required>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Verify Access</button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Life<span>Link</span></a>
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="find-donor.html">Find Donor</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="admin.html" class="active">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Administrative Panel</h1>
+      <p>Manage verified donors, emergency alerts, message logs, and site testimonials.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container admin-container">
+      
+      <!-- Stats Summary -->
+      <div class="grid-4" style="margin-bottom: 2.5rem;">
+        <div class="card dashboard-stat">
+          <p>Total Registered Donors</p>
+          <h3 id="stat-donors">-</h3>
+        </div>
+        <div class="card dashboard-stat">
+          <p>Active Emergencies</p>
+          <h3 id="stat-alerts" style="color: var(--primary);">-</h3>
+        </div>
+        <div class="card dashboard-stat">
+          <p>Contact Messages Received</p>
+          <h3 id="stat-messages">-</h3>
+        </div>
+        <div class="card dashboard-stat">
+          <p>Approved Testimonials</p>
+          <h3 id="stat-testimonials">-</h3>
+        </div>
+      </div>
+
+      <!-- Table Tabs -->
+      <div class="db-tabs" id="admin-tabs" style="margin-top: 0;">
+        <button class="db-tab-btn active" data-tab="adm-donors">Donors<span id="badge-donors" class="admin-badge-count">0</span></button>
+        <button class="db-tab-btn" data-tab="adm-alerts">Alerts<span id="badge-alerts" class="admin-badge-count">0</span></button>
+        <button class="db-tab-btn" data-tab="adm-requests">Requests<span id="badge-requests" class="admin-badge-count">0</span></button>
+        <button class="db-tab-btn" data-tab="adm-messages">Messages<span id="badge-messages" class="admin-badge-count">0</span></button>
+        <button class="db-tab-btn" data-tab="adm-testimonials">Testimonials<span id="badge-testimonials" class="admin-badge-count">0</span></button>
+      </div>
+
+      <!-- Tab: Donors -->
+      <div class="db-tab-content active" id="adm-donors">
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="tab-toolbar">
+            <div class="table-search-bar" style="margin: 0; width: 100%;">
+              <input type="text" id="search-donors" placeholder="Search donors by name, city, blood group...">
+            </div>
+            <a href="/api/export/donors" class="export-btn">📥 Export Donors CSV</a>
+          </div>
+          <div class="table-wrap">
+            <table id="table-donors">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Blood</th>
+                  <th>City</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Last Donation</th>
+                  <th>Availability</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="9" style="text-align:center;">Loading donors database...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Alerts -->
+      <div class="db-tab-content" id="adm-alerts">
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="tab-toolbar">
+            <div class="table-search-bar" style="margin: 0; width: 100%;">
+              <input type="text" id="search-alerts" placeholder="Search alerts by patient, hospital, city...">
+            </div>
+            <a href="/api/export/alerts" class="export-btn">📥 Export Alerts CSV</a>
+          </div>
+          <div class="table-wrap">
+            <table id="table-alerts">
+              <thead>
+                <tr>
+                  <th>Patient Name</th>
+                  <th>Blood Group</th>
+                  <th>Hospital</th>
+                  <th>City</th>
+                  <th>Contact Phone</th>
+                  <th>Units</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="8" style="text-align:center;">Loading emergency records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Requests -->
+      <div class="db-tab-content" id="adm-requests">
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="tab-toolbar">
+            <div class="table-search-bar" style="margin: 0; width: 100%;">
+              <input type="text" id="search-requests" placeholder="Search requests by name or message...">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="table-requests">
+              <thead>
+                <tr>
+                  <th>Target Donor</th>
+                  <th>Blood</th>
+                  <th>Requester Name</th>
+                  <th>Phone</th>
+                  <th>Message Body</th>
+                  <th>Request Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" style="text-align:center;">Loading contact requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Messages -->
+      <div class="db-tab-content" id="adm-messages">
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="tab-toolbar">
+            <div class="table-search-bar" style="margin: 0; width: 100%;">
+              <input type="text" id="search-messages" placeholder="Search message text, sender name or email...">
+            </div>
+            <a href="/api/export/messages" class="export-btn">📥 Export Messages CSV</a>
+          </div>
+          <div class="table-wrap">
+            <table id="table-messages">
+              <thead>
+                <tr>
+                  <th>Sender Name</th>
+                  <th>Email</th>
+                  <th>Subject</th>
+                  <th>Message Body</th>
+                  <th>Date Received</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" style="text-align:center;">Loading contact messages...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Testimonials -->
+      <div class="db-tab-content" id="adm-testimonials">
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="tab-toolbar">
+            <div class="table-search-bar" style="margin: 0; width: 100%;">
+              <input type="text" id="search-testimonials" placeholder="Search testimonials by name, city or text...">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="table-testimonials">
+              <thead>
+                <tr>
+                  <th>Author</th>
+                  <th>City</th>
+                  <th>Blood</th>
+                  <th>Story / Message</th>
+                  <th>Rating</th>
+                  <th>Approval Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" style="text-align:center;">Loading community stories...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Status Bar -->
+  <div class="backend-status-bar">
+    <div><span class="status-dot"></span>Backend Server: <span id="status-env">Python/Flask</span></div>
+    <div>Database: <span style="color: #68d391;">SQLite (Production)</span></div>
+    <div>System Time: <span id="status-time">-</span></div>
+    <div><button onclick="logoutAdmin()" class="action-btn-outline" style="padding: 0.15rem 0.5rem; font-size: 0.75rem; border-color: rgba(255,255,255,0.3); color: #fff;">Logout</button></div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>LifeLink</h4>
+        <p>Community Blood &amp; Emergency Donor Network. Connecting donors with those in need, one drop at a time.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <p><a href="find-donor.html">Find a Donor</a></p>
+        <p><a href="register.html">Register as Donor</a></p>
+        <p><a href="analytics.html">Analytics</a></p>
+        <p><a href="testimonials.html">Testimonials</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+91 1800-BLOOD-01</p>
+        <p>help@lifelink.org</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LifeLink. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — LifeLink</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Life<span>Link</span></a>
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="find-donor.html">Find Donor</a>
+        <a href="register.html" class="active">Register</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Register as Donor</h1>
+      <p>Join our community and save lives in your city</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <form class="card form-card" action="#" method="post">
+        <div class="form-group">
+          <label for="fullname">Full Name *</label>
+          <input type="text" id="fullname" name="fullname" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="age">Age *</label>
+          <input type="number" id="age" name="age" min="18" max="65" required placeholder="18–65">
+        </div>
+        <div class="form-group">
+          <label for="blood">Blood Group *</label>
+          <select id="blood" name="blood_group" required>
+            <option value="">Select blood group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="city">City *</label>
+          <select id="city" name="city" required>
+            <option value="">Select city</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Pune">Pune</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone *</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210" pattern="[0-9+\s-]{10,15}">
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="last-donation">Last Donation Date</label>
+          <input type="date" id="last-donation" name="last_donation_date">
+        </div>
+        <div class="form-group">
+          <label>Availability</label>
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" name="availability" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <span>Available to donate</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register as Donor</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>LifeLink</h4>
+        <p>Community Blood & Emergency Donor Network. Connecting donors with those in need, one drop at a time.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Twitter">TW</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">LI</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <p><a href="find-donor.html">Find a Donor</a></p>
+        <p><a href="register.html">Register as Donor</a></p>
+        <p><a href="services.html">Emergency Request</a></p>
+        <p><a href="contact.html">Contact Us</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+91 1800-BLOOD-01</p>
+        <p>help@lifelink.org</p>
+        <p>42 Health Avenue, Mumbai</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LifeLink. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

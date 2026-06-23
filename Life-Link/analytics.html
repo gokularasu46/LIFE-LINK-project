@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — LifeLink</title>
+  <meta name="description" content="Real-time blood donor analytics powered by the LifeLink Python backend.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    :root {
+      --red:     #e53e3e;
+      --red-dark:#c53030;
+      --font:    'Inter', sans-serif;
+      --bg:      #f7fafc;
+      --card-bg: #ffffff;
+      --text:    #1a202c;
+      --muted:   #718096;
+      --border:  #e2e8f0;
+      --radius:  12px;
+      --shadow:  0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); }
+
+    /* ── Analytics layout ── */
+    .analytics-hero {
+      background: linear-gradient(135deg, #1a202c 0%, #2d3748 60%, #c53030 100%);
+      padding: 3.5rem 0 2.5rem;
+      color: #fff;
+      text-align: center;
+    }
+    .analytics-hero h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -1px; }
+    .analytics-hero p  { margin-top: .5rem; color: rgba(255,255,255,.75); font-size: 1rem; }
+    .backend-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50px; padding: .3rem .9rem; font-size: .78rem;
+      margin-top: 1rem; letter-spacing: .5px;
+    }
+    .backend-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #68d391; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2.5rem 0;
+    }
+    .a-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .a-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+    .a-card h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: .8rem; }
+    .a-stat { font-size: 2.6rem; font-weight: 800; color: var(--red); }
+    .a-stat-label { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+
+    .a-card-wide { grid-column: span 2; }
+    @media(max-width:700px){ .a-card-wide { grid-column: span 1; } }
+
+    /* ── Bar chart ── */
+    .bar-chart { display: flex; align-items: flex-end; gap: .6rem; height: 140px; margin-top: 1rem; }
+    .bc-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+    .bc-bar { width: 100%; background: linear-gradient(to top, #e53e3e, #fc8181); border-radius: 4px 4px 0 0;
+               transition: height .7s cubic-bezier(.4,0,.2,1); min-height: 4px; }
+    .bc-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+    .bc-val   { font-size: .72rem; color: var(--text); font-weight: 700; }
+
+    /* ── Horizontal bar chart ── */
+    .hbar-list { display: flex; flex-direction: column; gap: .7rem; margin-top: .8rem; }
+    .hbar-row  { display: flex; flex-direction: column; gap: .25rem; }
+    .hbar-label{ display: flex; justify-content: space-between; font-size: .82rem; }
+    .hbar-track{ background: #f0f0f0; border-radius: 50px; height: 10px; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, #e53e3e, #fc8181); transition: width .8s ease; }
+
+    /* ── Donut segments (CSS only) ── */
+    .donut-wrap { display: flex; align-items: center; gap: 1.5rem; margin-top: .8rem; flex-wrap: wrap; }
+    .donut-legend { display: flex; flex-direction: column; gap: .5rem; }
+    .dl-item { display: flex; align-items: center; gap: .5rem; font-size: .82rem; }
+    .dl-dot  { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── Trend mini sparkline ── */
+    .sparkline-wrap { overflow-x: auto; margin-top: .8rem; }
+    .sparkline { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+    .sp-bar { flex: 1; min-width: 22px; background: #e53e3e; border-radius: 3px 3px 0 0; transition: height .6s ease; }
+    .sp-labels { display: flex; gap: 6px; margin-top: .3rem; }
+    .sp-label  { flex: 1; min-width: 22px; font-size: .58rem; color: var(--muted); text-align: center; }
+
+    /* ── Supply/Demand table ── */
+    .sd-table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .83rem; }
+    .sd-table th { background: #f7fafc; padding: .55rem .8rem; text-align: left; font-weight: 600; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid var(--border); }
+    .sd-table td { padding: .55rem .8rem; border-bottom: 1px solid var(--border); }
+    .surplus-pos { color: #38a169; font-weight: 700; }
+    .surplus-neg { color: #e53e3e; font-weight: 700; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: .2rem; }
+    .text-muted { color: var(--muted); font-size: .85rem; }
+
+    /* ── Loading state ── */
+    .loader { display: flex; justify-content: center; align-items: center; gap: .5rem; padding: 3rem; color: var(--muted); }
+    .loader-spinner { width: 24px; height: 24px; border: 3px solid #e2e8f0; border-top-color: #e53e3e; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert-box { background: #fff5f5; border: 1px solid #feb2b2; border-radius: 8px; padding: 1rem 1.2rem; color: #c53030; font-size: .9rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Life<span>Link</span></a>
+      <input type="checkbox" id="nav-toggle">
+      <label for="nav-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="find-donor.html">Find Donor</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="analytics.html" class="active">Analytics</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="analytics-hero">
+    <div class="container">
+      <h1>Live Analytics</h1>
+      <p>Real-time donor network insights powered by the Python backend</p>
+      <div class="backend-badge">
+        <span class="dot"></span>
+        Python / Flask &nbsp;|&nbsp; SQLite &nbsp;|&nbsp; Live Data
+      </div>
+    </div>
+  </div>
+
+  <section style="padding: 0 0 4rem;">
+    <div class="container">
+      <div id="analytics-error" style="display:none;"></div>
+      <div id="loader" class="loader">
+        <div class="loader-spinner"></div>
+        <span>Loading analytics from Python backend…</span>
+      </div>
+      <div id="analytics-content" style="display:none;">
+
+        <!-- ── Summary Cards ── -->
+        <div class="analytics-grid" id="summary-cards" style="padding-bottom:0;"></div>
+
+        <!-- ── Charts Row ── -->
+        <div class="analytics-grid" style="padding-top:1.5rem;">
+
+          <!-- Blood Group Supply Bar Chart -->
+          <div class="a-card a-card-wide" id="blood-chart-card">
+            <h3>Blood Group Supply Distribution</h3>
+            <p class="text-muted">Number of registered donors per blood type</p>
+            <div class="bar-chart" id="blood-bar-chart"></div>
+            <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem;" id="blood-bar-labels"></div>
+          </div>
+
+          <!-- Age Distribution -->
+          <div class="a-card" id="age-card">
+            <h3>Age Distribution</h3>
+            <p class="text-muted">Donor age group breakdown</p>
+            <div class="hbar-list" id="age-hbar"></div>
+          </div>
+
+          <!-- City Ranking -->
+          <div class="a-card" id="city-card">
+            <h3>Top Cities by Donor Count</h3>
+            <p class="text-muted">Network coverage across major cities</p>
+            <div class="hbar-list" id="city-hbar"></div>
+          </div>
+
+          <!-- Registration Trend Sparkline -->
+          <div class="a-card a-card-wide" id="trend-card">
+            <h3>Registration Trend — Last 7 Days</h3>
+            <p class="text-muted">New donor registrations per day</p>
+            <div class="sparkline-wrap">
+              <div class="sparkline" id="trend-sparkline"></div>
+              <div class="sp-labels" id="trend-labels"></div>
+            </div>
+          </div>
+
+          <!-- Supply vs Demand Table -->
+          <div class="a-card a-card-wide" id="sd-card">
+            <h3>Supply vs Demand — Blood Group Gap Analysis</h3>
+            <p class="text-muted">Positive surplus = more donors than requests. Negative = shortage.</p>
+            <table class="sd-table" id="sd-table">
+              <thead>
+                <tr>
+                  <th>Blood Group</th>
+                  <th>Donors (Supply)</th>
+                  <th>Alerts (Demand)</th>
+                  <th>Surplus / Deficit</th>
+                </tr>
+              </thead>
+              <tbody id="sd-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Demand by blood group -->
+          <div class="a-card" id="demand-card">
+            <h3>Emergency Demand by Blood Group</h3>
+            <p class="text-muted">How many alerts were raised per blood type</p>
+            <div class="hbar-list" id="demand-hbar"></div>
+          </div>
+
+          <!-- Donut / legend for availability -->
+          <div class="a-card" id="avail-card">
+            <h3>Donor Availability Status</h3>
+            <p class="text-muted">Available vs. temporarily unavailable donors</p>
+            <div class="donut-wrap" id="avail-donut" style="margin-top:1.5rem;"></div>
+          </div>
+
+        </div>
+      </div><!-- /analytics-content -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>LifeLink</h4>
+        <p>Community Blood &amp; Emergency Donor Network. Connecting donors with those in need, one drop at a time.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <p><a href="find-donor.html">Find a Donor</a></p>
+        <p><a href="register.html">Register as Donor</a></p>
+        <p><a href="analytics.html">Analytics</a></p>
+        <p><a href="contact.html">Contact Us</a></p>
+      </div>
+      <div>
+        <h4>Backend</h4>
+        <p>Python 3 / Flask</p>
+        <p>SQLite Database</p>
+        <p>REST API v2.0</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LifeLink. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAnalytics();
+  });
+
+  const COLORS = ['#e53e3e','#fc8181','#c53030','#feb2b2','#f56565','#9b2c2c','#fca5a5','#7f1d1d'];
+
+  async function loadAnalytics() {
+    const loader  = document.getElementById('loader');
+    const content = document.getElementById('analytics-content');
+    const errBox  = document.getElementById('analytics-error');
+
+    try {
+      const [aRes, sRes] = await Promise.all([
+        fetch('/api/analytics'),
+        fetch('/api/stats')
+      ]);
+      const data  = await aRes.json();
+      const stats = await sRes.json();
+
+      if (data.error) throw new Error(data.error);
+
+      loader.style.display  = 'none';
+      content.style.display = 'block';
+
+      renderSummaryCards(data.summary);
+      renderBloodBarChart(data.blood_distribution);
+      renderAgeHBar(data.age_distribution);
+      renderCityHBar(data.city_ranking);
+      renderTrendSparkline(data.registration_trend);
+      renderSupplyDemandTable(data.supply_demand_gap);
+      renderDemandHBar(data.demand_by_blood_group);
+      renderAvailabilityDonut(data.summary);
+
+    } catch(e) {
+      loader.style.display = 'none';
+      errBox.style.display = 'block';
+      errBox.innerHTML = `<div class="alert-box">
+        <strong>Unable to load analytics.</strong> Make sure the Python backend is running on port 5000.
+        <br><small>${e.message}</small>
+      </div>`;
+    }
+  }
+
+  function renderSummaryCards(s) {
+    const cards = [
+      { label:'Total Donors',        value: s.total_donors,      sub:'Registered in network' },
+      { label:'Available Now',        value: s.available_donors,  sub:'Ready to donate' },
+      { label:'Availability Rate',    value: s.availability_rate+'%', sub:'Of all donors' },
+      { label:'Active Alerts',        value: s.active_alerts,     sub:'Pending emergency requests' },
+      { label:'Resolved Alerts',      value: s.resolved_alerts,   sub:'Successfully fulfilled' },
+      { label:'Engagement Rate',      value: s.engagement_rate+'%', sub:'Donors who received requests' },
+    ];
+    document.getElementById('summary-cards').innerHTML = cards.map(c => `
+      <div class="a-card">
+        <h3>${c.label}</h3>
+        <div class="a-stat">${c.value}</div>
+        <div class="a-stat-label">${c.sub}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderBloodBarChart(dist) {
+    const maxVal = Math.max(...dist.map(d => d.count), 1);
+    const chart  = document.getElementById('blood-bar-chart');
+    chart.innerHTML = dist.map((d, i) => `
+      <div class="bc-bar-wrap">
+        <div class="bc-val">${d.count}</div>
+        <div class="bc-bar" style="height:0px;" data-h="${Math.round(d.count/maxVal*120)}px" data-color="${COLORS[i%COLORS.length]}"></div>
+        <div class="bc-label">${d.blood_group}</div>
+      </div>
+    `).join('');
+    // Animate bars
+    setTimeout(() => {
+      chart.querySelectorAll('.bc-bar').forEach(b => {
+        b.style.height = b.dataset.h;
+        b.style.background = `linear-gradient(to top, ${b.dataset.color}, ${b.dataset.color}88)`;
+      });
+    }, 100);
+  }
+
+  function renderAgeHBar(dist) {
+    const maxVal = Math.max(...dist.map(d => d.count), 1);
+    document.getElementById('age-hbar').innerHTML = dist.map(d => `
+      <div class="hbar-row">
+        <div class="hbar-label"><span>${d.range}</span><span>${d.count}</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:0%" data-w="${Math.round(d.count/maxVal*100)}%"></div></div>
+      </div>
+    `).join('');
+    setTimeout(() => {
+      document.querySelectorAll('#age-hbar .hbar-fill').forEach(el => {
+        el.style.width = el.dataset.w;
+      });
+    }, 200);
+  }
+
+  function renderCityHBar(ranking) {
+    const top5 = ranking.slice(0, 6);
+    const maxVal = Math.max(...top5.map(d => d.count), 1);
+    document.getElementById('city-hbar').innerHTML = top5.map(d => `
+      <div class="hbar-row">
+        <div class="hbar-label"><span>${d.city}</span><span>${d.count} (${d.percentage}%)</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:0%" data-w="${Math.round(d.count/maxVal*100)}%"></div></div>
+      </div>
+    `).join('');
+    setTimeout(() => {
+      document.querySelectorAll('#city-hbar .hbar-fill').forEach(el => {
+        el.style.width = el.dataset.w;
+      });
+    }, 200);
+  }
+
+  function renderTrendSparkline(trend) {
+    const maxVal = Math.max(...trend.map(d => d.count), 1);
+    const sp = document.getElementById('trend-sparkline');
+    const lb = document.getElementById('trend-labels');
+    sp.innerHTML = trend.map(d => `
+      <div class="sp-bar" style="height:0px;" data-h="${Math.max(Math.round(d.count/maxVal*70),4)}px" title="${d.date}: ${d.count} registrations"></div>
+    `).join('');
+    lb.innerHTML = trend.map(d => `<div class="sp-label">${d.date.slice(5)}</div>`).join('');
+    setTimeout(() => {
+      sp.querySelectorAll('.sp-bar').forEach(b => {
+        b.style.height = b.dataset.h;
+      });
+    }, 300);
+  }
+
+  function renderSupplyDemandTable(gap) {
+    document.getElementById('sd-tbody').innerHTML = gap.map(row => {
+      const surplusClass = row.surplus >= 0 ? 'surplus-pos' : 'surplus-neg';
+      const surplusSign  = row.surplus >= 0 ? '+' : '';
+      return `<tr>
+        <td><strong>${row.blood_group}</strong></td>
+        <td>${row.supply}</td>
+        <td>${row.demand}</td>
+        <td class="${surplusClass}">${surplusSign}${row.surplus}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderDemandHBar(demand) {
+    if (!demand.length) {
+      document.getElementById('demand-hbar').innerHTML = '<p class="text-muted" style="padding:.5rem 0;">No emergency alerts recorded yet.</p>';
+      return;
+    }
+    const maxVal = Math.max(...demand.map(d => d.requests), 1);
+    document.getElementById('demand-hbar').innerHTML = demand.map(d => `
+      <div class="hbar-row">
+        <div class="hbar-label"><span>${d.blood_group}</span><span>${d.requests} alert(s)</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:0%" data-w="${Math.round(d.requests/maxVal*100)}%"></div></div>
+      </div>
+    `).join('');
+    setTimeout(() => {
+      document.querySelectorAll('#demand-hbar .hbar-fill').forEach(el => {
+        el.style.width = el.dataset.w;
+      });
+    }, 200);
+  }
+
+  function renderAvailabilityDonut(s) {
+    const avail     = s.available_donors;
+    const unavail   = s.total_donors - s.available_donors;
+    const total     = s.total_donors || 1;
+    const availPct  = Math.round(avail  / total * 100);
+    const unavailPct= Math.round(unavail/ total * 100);
+    document.getElementById('avail-donut').innerHTML = `
+      <div style="flex:1;">
+        <div style="font-size:3rem;font-weight:800;color:#e53e3e;">${availPct}%</div>
+        <div style="color:#718096;font-size:.85rem;margin-top:.2rem;">Available Donors</div>
+        <div style="margin-top:1rem;background:#f0f0f0;border-radius:50px;height:14px;overflow:hidden;">
+          <div style="width:${availPct}%;height:100%;background:linear-gradient(90deg,#e53e3e,#fc8181);border-radius:50px;transition:width 1s ease;"></div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="dl-item"><div class="dl-dot" style="background:#e53e3e;"></div>${avail} Available</div>
+        <div class="dl-item"><div class="dl-dot" style="background:#e2e8f0;"></div>${unavail} Temporarily Busy</div>
+        <div class="dl-item"><div class="dl-dot" style="background:#1a202c;"></div>${total} Total</div>
+      </div>
+    `;
+  }
+  </script>
+</body>
+</html>
